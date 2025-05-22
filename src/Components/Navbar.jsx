@@ -1,0 +1,117 @@
+import React, { useContext, useState } from 'react';
+import { NavLink, useNavigate } from 'react-router';
+import { AuthContext } from '../Provider/AuthProvider';
+import userIcon from "../assets/icon.png";
+import {  MdMenu, MdClose } from "react-icons/md";
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { FaHandHoldingHeart } from "react-icons/fa";
+
+
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { user, logOut } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logOut()
+      .then(() => {
+        toast.success("Successfully Logged Out!");
+        navigate("/login");
+      })
+      .catch(() => {
+        toast.error("Logout Failed!");
+      });
+  };
+
+  return (
+    <>
+      <nav className="bg-white drop-shadow-2xl px-4 lg:px-28 relative">
+        <div className="flex justify-between items-center py-6 container mx-auto">
+        
+          <div className="flex items-center gap-2">
+            <h1 className="text-5xl"><FaHandHoldingHeart /></h1>
+            <h1 className="text-3xl font-bold"> HobbyHub</h1>
+          </div>
+        
+
+          <div className="hidden lg:flex gap-6">
+            <NavLink to="/" className={({ isActive }) =>
+              isActive ? "text-blue-600 text-xl border-b-2 border-blue-600" : "text-xl"
+            }>
+              Home
+            </NavLink>
+            <NavLink to="/all-groups" className={({ isActive }) =>
+              isActive ? "text-blue-600 text-xl border-b-2 border-blue-600" : "text-xl"
+            }>
+             All Groups
+
+            </NavLink>
+
+            {user && (
+              <>
+                <NavLink to="/create-group" className={({ isActive }) =>
+                  isActive ? "text-blue-600 text-xl border-b-2 border-blue-600" : "text-xl"
+                }>
+                 Create Group
+                </NavLink>
+                <NavLink to="/my-groups" className={({ isActive }) =>
+                  isActive ? "text-blue-600 text-xl border-b-2 border-blue-600" : "text-xl"
+                }>
+                 My Groups
+                </NavLink>
+              </>
+            )}
+          </div>
+
+          <div className="hidden lg:flex items-center gap-4">
+            {user ? (
+              <>
+                <div className="relative group cursor-pointer">
+                  <img className="w-10 h-10 rounded-full" src={user.photoURL || userIcon} alt="user" />
+                  <span className="absolute top-full left-1/2 -translate-x-1/2 mt-1 text-sm bg-gray-700 text-white px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">{user.displayName}</span>
+                </div>
+                <button className="btn btn-sm btn-neutral text-sm px-10 py-5 text-white bg-gray-900
+                hover:bg-blue-700 transition-colors " onClick={handleLogout}>Logout</button>
+                
+              </>
+            ) : (
+              <NavLink to="/login" className="btn btn-sm btn-neutral text-sm  px-10 py-5 hover:bg-blue-700 transition-colors ">Login</NavLink>
+            )}
+          </div>
+
+      
+          <div className="lg:hidden">
+            <button onClick={() => setMenuOpen(!menuOpen)}>
+              {menuOpen ? <MdClose size={28} /> : <MdMenu size={28} />}
+            </button>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <div className="lg:hidden px-4 pb-4 bg-gray-100 space-y-4 text-center rounded-b-lg">
+            <NavLink to="/" onClick={() => setMenuOpen(false)} className="block text-lg">Home</NavLink>
+            <NavLink to="/all-groups" onClick={() => setMenuOpen(false)} className="block text-lg">All Groups
+</NavLink>
+
+            {user && (
+              <>
+                <NavLink to="/create-group" onClick={() => setMenuOpen(false)} className="block text-lg">Create Group</NavLink>
+                <NavLink to="/my-groups" onClick={() => setMenuOpen(false)} className="block text-lg">My Groups</NavLink>
+              </>
+            )}
+            {user ? (
+              <button onClick={() => { handleLogout(); setMenuOpen(false); }} className="btn btn-sm btn-outline w-full ">Logout</button>
+            ) : (
+              <NavLink to="/login" onClick={() => setMenuOpen(false)} className="btn btn-sm btn-neutral w-full">Login</NavLink>
+            )}
+          </div>
+        )}
+      </nav>
+
+      <ToastContainer position="top-right" />
+    </>
+  );
+};
+
+export default Navbar;

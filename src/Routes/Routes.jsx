@@ -1,0 +1,83 @@
+import { createBrowserRouter } from "react-router";
+import MainLayout from "../Layouts/MainLayout";
+import Home from "../Pages/Home";
+import AllGroups from "../Pages/AllGroups";
+import CreateGroup from "../Pages/CreateGroup";
+import PrivateRoute from "./PrivateRoute";
+import MyGroups from "../Pages/MyGroups";
+import Login from "../Pages/Login";
+import Register from "../Pages/Register";
+import GroupDetails from "../Pages/GroupDetails";
+import UpdateGroup from "../Pages/UpdateGroup";
+import NotFound from "../Pages/NotFound";
+
+const router = createBrowserRouter([
+  
+  {
+    path: "/",
+    element: <MainLayout></MainLayout>,
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: "all-groups",
+        element: <AllGroups />,
+      },
+       {
+        path: "group/:id",
+        element: (
+          <PrivateRoute>
+            <GroupDetails />
+          </PrivateRoute>
+        ),
+      },
+      
+      {
+        path: "create-group",
+        element: (
+            <PrivateRoute>
+            <CreateGroup/>
+            </PrivateRoute>
+        ),
+      },
+    
+      {
+        path: "my-groups",
+        element: (
+        <PrivateRoute>
+ <MyGroups></MyGroups>
+         
+        </PrivateRoute>
+          
+        ),
+      },
+       {
+        path: "update-group/:id",
+        element: (
+          <PrivateRoute>
+            <UpdateGroup />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "login",
+        
+        element: <Login />,
+      },
+      {
+        path: "register",
+        element: <Register />,
+      },
+      {
+        path: "not-found",
+        element: <NotFound />,
+      },
+     
+    ],
+  },
+  
+  
+]);
+export default router;
