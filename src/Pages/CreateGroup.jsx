@@ -1,9 +1,89 @@
 import React from 'react';
 
 const CreateGroup = () => {
+    const handleAddGroup = e =>{
+        e.preventDefault();
+        const form = e.target;
+        const fromData = new FormData(form);
+        const createData = Object.fromEntries(fromData.entries())
+        console.log(createData);
+    }
     return (
-        <div>
-            <h1>private</h1>
+        <div className="min-h-screen flex items-center justify-center py-10">
+            <div className="backdrop-blur-md bg-white/70 border border-purple-200 shadow-xl rounded-3xl p-10 w-full max-w-4xl">
+                <h2 className="text-4xl font-bold text-center text-purple-700 mb-10"> Create a Hobby Group</h2>
+
+                <form onSubmit={handleAddGroup} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Group Name */}
+                    <div>
+                        <label className="text-gray-700 font-medium">Group Name</label>
+                        <input type="text" name="groupName" placeholder="Enter The Name" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                    </div>
+
+                    {/* Hobby Category */}
+                    <div>
+                        <label className="text-gray-700 font-medium">Hobby Category</label>
+                        <select name="category" required className="mt-1 select select-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400">
+                            <option value="">Select Category</option>
+                            <option>Drawing & Painting</option>
+                            <option>Photography</option>
+                            <option>Video Gaming</option>
+                            <option>Fishing</option>
+                            <option>Running</option>
+                            <option>Cooking</option>
+                            <option>Reading</option>
+                            <option>Writing</option>
+                        </select>
+                    </div>
+
+                    {/* Description */}
+                    <div className="md:col-span-2">
+                        <label className="text-gray-700 font-medium">Description</label>
+                        <textarea name="description" placeholder="Share what your group is about..." required className="mt-1 textarea textarea-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" rows={4}></textarea>
+                    </div>
+
+                    {/* Meeting Location */}
+                    <div>
+                        <label className="text-gray-700 font-medium">Meeting Location</label>
+                        <input type="text" name="location" placeholder="Enter location" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                    </div>
+
+                    {/* Max Members */}
+                    <div>
+                        <label className="text-gray-700 font-medium">Max Members</label>
+                        <input type="number" name="maxMembers" placeholder="10" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                    </div>
+
+                    {/* Start Date */}
+                    <div>
+                        <label className="text-gray-700 font-medium">Start Date</label>
+                        <input type="date" name="startDate" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                    </div>
+
+                    {/* Image URL */}
+                    <div>
+                        <label className="text-gray-700 font-medium">Image URL</label>
+                        <input type="text" name="image" placeholder="https://image-link.com" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                    </div>
+
+                    {/* User Name */}
+                    <div>
+                        <label className="text-gray-700 font-medium">User Name</label>
+                        <input type="text" name="userName" value="User Name" readOnly className="mt-1 input input-bordered w-full bg-gray-100" />
+                    </div>
+
+                    {/* User Email */}
+                    <div>
+                        <label className="text-gray-700 font-medium">User Email</label>
+                        <input type="email" name="userEmail" value="user@example.com" readOnly className="mt-1 input input-bordered w-full bg-gray-100" />
+                    </div>
+
+                    {/* Submit Button */}
+                    <div className="md:col-span-2">
+                        <button type="submit" className="btn w-full text-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white border-none hover:scale-105 transition-transform duration-200">Create Group</button>
+                    </div>
+                </form>
+            </div>
         </div>
     );
 };
