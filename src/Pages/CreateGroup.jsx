@@ -1,17 +1,50 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { AuthContext } from '../Provider/AuthProvider';
+import Swal from 'sweetalert2';
 
 const CreateGroup = () => {
-    const handleAddGroup = e =>{
+    const { user } = useContext(AuthContext);
+
+    const handleAddGroup = (e) => {
         e.preventDefault();
         const form = e.target;
         const fromData = new FormData(form);
-        const createData = Object.fromEntries(fromData.entries())
-        console.log(createData);
-    }
+        const newData = Object.fromEntries(fromData.entries());
+        console.log(newData);
+
+        fetch('http://localhost:3000/create', {
+            method: 'POST',
+            headers: {
+                'content-type': 'application/json',
+            },
+            body: JSON.stringify(newData),
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                console.log('adding data', data);
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Group has been created successfully!',
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                });
+                form.reset();
+            })
+            .catch((error) => {
+                console.error('Error creating group:', error);
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Something went wrong!',
+                    icon: 'error',
+                    confirmButtonText: 'OK',
+                });
+            });
+    };
+
     return (
         <div className="min-h-screen flex items-center justify-center py-10">
             <div className="backdrop-blur-md bg-white/70 border border-purple-200 shadow-xl rounded-3xl p-10 w-full max-w-4xl">
-                <h2 className="text-4xl font-bold text-center text-purple-700 mb-10"> Create a Hobby Group</h2>
+                <h2 className="text-4xl font-bold text-center text-purple-700 mb-10">Create a Hobby Group</h2>
 
                 <form onSubmit={handleAddGroup} className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Group Name */}
@@ -69,18 +102,20 @@ const CreateGroup = () => {
                     {/* User Name */}
                     <div>
                         <label className="text-gray-700 font-medium">User Name</label>
-                        <input type="text" name="userName" value="User Name" readOnly className="mt-1 input input-bordered w-full bg-gray-100" />
+                        <input type="text" name="userName" value={user?.displayName || ''} readOnly className="mt-1 input input-bordered w-full bg-gray-100" />
                     </div>
 
                     {/* User Email */}
                     <div>
                         <label className="text-gray-700 font-medium">User Email</label>
-                        <input type="email" name="userEmail" value="user@example.com" readOnly className="mt-1 input input-bordered w-full bg-gray-100" />
+                        <input type="email" name="userEmail" value={user?.email || ''} readOnly className="mt-1 input input-bordered w-full bg-gray-100" />
                     </div>
 
                     {/* Submit Button */}
                     <div className="md:col-span-2">
-                        <button type="submit" className="btn w-full text-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white border-none hover:scale-105 transition-transform duration-200">Create Group</button>
+                        <button type="submit" className="btn w-full text-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white border-none hover:scale-105 transition-transform duration-200">
+                            Create Group
+                        </button>
                     </div>
                 </form>
             </div>
