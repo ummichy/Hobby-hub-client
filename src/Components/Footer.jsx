@@ -4,7 +4,7 @@ import { FaHandHoldingHeart } from "react-icons/fa";
 
  const Footer = () => {
    return (
-     <footer className="bg-gray-900 text-gray-300 py-20 ">
+     <footer className="bg-black text-gray-300 py-20 ">
       <div className="container mx-auto">
 <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center lg:px-20">
   <div className="mb-8 lg:mb-0">

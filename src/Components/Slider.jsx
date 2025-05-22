@@ -16,7 +16,7 @@ const Slider = () => {
   ];
 
   return (
-    <div className="container mx-auto px-4">
+    <div className="container mx-auto px-4 pb-24">
         <div className='px-8'>
 <h1 className="text-center text-3xl md:text-4xl font-bold mt-20 mb-4">
        Find Your Tribe, Follow Your Passion

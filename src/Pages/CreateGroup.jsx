@@ -42,21 +42,26 @@ const CreateGroup = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center py-10">
-            <div className="backdrop-blur-md bg-white/70 border border-purple-200 shadow-xl rounded-3xl p-10 w-full max-w-4xl">
-                <h2 className="text-4xl font-bold text-center text-purple-700 mb-10">Create a Hobby Group</h2>
+        
+       
+            <div className='pb-16'>
+               <h2 className="text-3xl lg:text-4xl font-bold text-center pt-20 mb-3">Build Your Hobby Hub</h2>
+               <p className='text-center mb-8 px-4'>Create a new hobby group to connect individuals with shared interests. Define your group’s focus, invite members, and start building a vibrant community.</p>
+                 <div className=" flex items-center justify-center">
+                    <div className="backdrop-blur-md bg-white/70 border border-purple-200 shadow-xl rounded-3xl p-10 w-full max-w-4xl">
+                
 
                 <form onSubmit={handleAddGroup} className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Group Name */}
                     <div>
                         <label className="text-gray-700 font-medium">Group Name</label>
-                        <input type="text" name="groupName" placeholder="Enter The Name" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                        <input type="text" name="groupName" placeholder="Enter The Name" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-gray-500" />
                     </div>
 
                     {/* Hobby Category */}
                     <div>
                         <label className="text-gray-700 font-medium">Hobby Category</label>
-                        <select name="category" required className="mt-1 select select-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400">
+                        <select name="category" required className="mt-1 select select-bordered w-full focus:outline-none focus:ring-2 focus:ring-gray-500">
                             <option value="">Select Category</option>
                             <option>Drawing & Painting</option>
                             <option>Photography</option>
@@ -72,31 +77,31 @@ const CreateGroup = () => {
                     {/* Description */}
                     <div className="md:col-span-2">
                         <label className="text-gray-700 font-medium">Description</label>
-                        <textarea name="description" placeholder="Share what your group is about..." required className="mt-1 textarea textarea-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" rows={4}></textarea>
+                        <textarea name="description" placeholder="Share what your group is about..." required className="mt-1 textarea textarea-bordered w-full focus:outline-none focus:ring-2 focus:ring-gray-500" rows={4}></textarea>
                     </div>
 
                     {/* Meeting Location */}
                     <div>
                         <label className="text-gray-700 font-medium">Meeting Location</label>
-                        <input type="text" name="location" placeholder="Enter location" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                        <input type="text" name="location" placeholder="Enter location" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-gray-500" />
                     </div>
 
                     {/* Max Members */}
                     <div>
                         <label className="text-gray-700 font-medium">Max Members</label>
-                        <input type="number" name="maxMembers" placeholder="10" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                        <input type="number" name="maxMembers" placeholder="10" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-gray-500" />
                     </div>
 
                     {/* Start Date */}
                     <div>
                         <label className="text-gray-700 font-medium">Start Date</label>
-                        <input type="date" name="startDate" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                        <input type="date" name="startDate" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-gray-500" />
                     </div>
 
                     {/* Image URL */}
                     <div>
                         <label className="text-gray-700 font-medium">Image URL</label>
-                        <input type="text" name="image" placeholder="https://image-link.com" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-purple-400" />
+                        <input type="text" name="image" placeholder="https://image-link.com" required className="mt-1 input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-gray-500" />
                     </div>
 
                     {/* User Name */}
@@ -113,13 +118,15 @@ const CreateGroup = () => {
 
                     {/* Submit Button */}
                     <div className="md:col-span-2">
-                        <button type="submit" className="btn w-full text-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white border-none hover:scale-105 transition-transform duration-200">
+                        <button type="submit" className="btn w-full text-lg bg-gradient-to-r from-gray-900 to-gray-700 text-white border-none hover:scale-105 transition-transform duration-200">
                             Create Group
                         </button>
                     </div>
                 </form>
             </div>
         </div>
+            </div>
+            
     );
 };
 
