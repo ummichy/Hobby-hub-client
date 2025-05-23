@@ -25,7 +25,7 @@ const UpdateGroup = () => {
       .then((data) => {
         if (data.modifiedCount > 0) {
           Swal.fire({
-            position: 'top-end',
+            position: 'top-center',
             icon: 'success',
             title: 'Group data updated successfully',
             showConfirmButton: false,
@@ -37,9 +37,9 @@ const UpdateGroup = () => {
 
   return (
     <div className='pb-16'>
-      <h2 className='text-3xl lg:text-4xl font-bold text-center pt-20 mb-3'>Update Group</h2>
+      <h2 className='text-3xl lg:text-4xl font-bold text-center pt-20 mb-3'>Update Group Data</h2>
       <p className='text-center mb-8 px-4'>
-        Create a new hobby group to connect individuals with shared interests. Define your group’s focus, invite members, and start building a vibrant community.
+         Edit and update your group's information to keep it current and accurate.
       </p>
       <div className='flex items-center justify-center'>
         <div className='backdrop-blur-md bg-white/70 border border-purple-200 shadow-xl rounded-3xl p-10 w-full max-w-4xl'>

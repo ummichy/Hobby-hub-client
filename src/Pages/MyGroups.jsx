@@ -111,12 +111,12 @@ const MyGroups = () => {
         <td className="px-4 py-3 text-center">
             <div className="flex flex-col md:flex-row gap-2 justify-center">
                 <Link to={`/update-group/${group._id}`}>
-                    <button className="bg-gray-800 hover:bg-gray-500 text-white px-4 py-1 rounded-full text-sm transition">
+                    <button className="bg-gray-800 hover:bg-gray-500 text-white px-4 py-1 rounded-sm text-sm transition">
                                          Update</button>
                                  </Link>
                                  <button
                                      onClick={() => handleDelete(group._id)} 
-                  className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-full text-sm transition"
+                  className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-sm text-sm transition"
               >Delete</button>
                      </div>
                  </td>
