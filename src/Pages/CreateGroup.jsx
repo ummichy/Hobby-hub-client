@@ -64,6 +64,7 @@ const CreateGroup = () => {
                         <select name="category" required className="mt-1 select select-bordered w-full focus:outline-none focus:ring-2 focus:ring-gray-500">
                             <option value="">Select Category</option>
                             <option>Drawing & Painting</option>
+                            <option>Music</option>
                             <option>Photography</option>
                             <option>Video Gaming</option>
                             <option>Fishing</option>
@@ -71,6 +72,7 @@ const CreateGroup = () => {
                             <option>Cooking</option>
                             <option>Reading</option>
                             <option>Writing</option>
+                            <option>Travel & Adventure</option>
                         </select>
                     </div>
 

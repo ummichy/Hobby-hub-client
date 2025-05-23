@@ -35,7 +35,7 @@ const GroupDetails = () => {
            
 
 
-<button className="btn w-full text-lg bg-gradient-to-r from-gray-900 to-gray-700 text-white border-none hover:scale-105 transition-transform duration-200 mt-4">
+<button  className="btn w-full text-lg bg-gradient-to-r from-gray-900 to-gray-700 text-white border-none hover:scale-105 transition-transform duration-200 mt-4">
                            Join Group
                         </button>
 

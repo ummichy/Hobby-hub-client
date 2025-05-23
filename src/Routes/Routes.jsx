@@ -12,49 +12,46 @@ import UpdateGroup from "../Pages/UpdateGroup";
 import NotFound from "../Pages/NotFound";
 
 const router = createBrowserRouter([
-  
   {
     path: "/",
-    element: <MainLayout></MainLayout>,
+    element: <MainLayout />,
     children: [
       {
         index: true,
-        loader : () => fetch('http://localhost:3000/create'),
+        loader: () => fetch("http://localhost:3000/create"),
         element: <Home />,
       },
       {
         path: "all-groups",
         element: <AllGroups />,
       },
-       {
+      {
         path: "group/:id",
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/groups/${params.id}`),
         element: (
           <PrivateRoute>
             <GroupDetails />
           </PrivateRoute>
         ),
       },
-      
       {
         path: "create-group",
         element: (
-            <PrivateRoute>
-            <CreateGroup/>
-            </PrivateRoute>
+          <PrivateRoute>
+            <CreateGroup />
+          </PrivateRoute>
         ),
       },
-    
       {
         path: "my-groups",
         element: (
-        <PrivateRoute>
- <MyGroups></MyGroups>
-         
-        </PrivateRoute>
-          
+          <PrivateRoute>
+            <MyGroups />
+          </PrivateRoute>
         ),
       },
-       {
+      {
         path: "update-group/:id",
         element: (
           <PrivateRoute>
@@ -64,7 +61,6 @@ const router = createBrowserRouter([
       },
       {
         path: "login",
-        
         element: <Login />,
       },
       {
@@ -75,10 +71,8 @@ const router = createBrowserRouter([
         path: "not-found",
         element: <NotFound />,
       },
-     
     ],
   },
-  
-  
 ]);
+
 export default router;
