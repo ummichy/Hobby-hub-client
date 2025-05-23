@@ -58,13 +58,14 @@ const router = createBrowserRouter([
         ),
       },
        {
-        path: "update-group/:id",
-        element: (
-          <PrivateRoute>
-            <UpdateGroup />
-          </PrivateRoute>
-        ),
-      },
+  path: "update-group/:id",
+  element: (
+    <PrivateRoute>
+      <UpdateGroup />
+    </PrivateRoute>
+  ),
+  loader: ({ params }) => fetch(`http://localhost:3000/create/${params.id}`)
+},
       {
         path: "login",
         
