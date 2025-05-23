@@ -12,46 +12,52 @@ import UpdateGroup from "../Pages/UpdateGroup";
 import NotFound from "../Pages/NotFound";
 
 const router = createBrowserRouter([
+  
   {
     path: "/",
-    element: <MainLayout />,
+    element: <MainLayout></MainLayout>,
     children: [
       {
         index: true,
-        loader: () => fetch("http://localhost:3000/create"),
+        loader : () => fetch('http://localhost:3000/create'),
         element: <Home />,
       },
       {
         path: "all-groups",
+          loader : () => fetch('http://localhost:3000/create'),
         element: <AllGroups />,
       },
-      {
-        path: "group/:id",
-        loader: ({ params }) =>
-          fetch(`http://localhost:3000/groups/${params.id}`),
-        element: (
-          <PrivateRoute>
-            <GroupDetails />
-          </PrivateRoute>
-        ),
-      },
+       {
+  path: "group/:id",
+  loader : ({ params }) => fetch(`http://localhost:3000/create/${params.id}`),
+  element: (
+    <PrivateRoute>
+      <GroupDetails />
+    </PrivateRoute>
+  ),
+},
+      
       {
         path: "create-group",
         element: (
-          <PrivateRoute>
-            <CreateGroup />
-          </PrivateRoute>
+            <PrivateRoute>
+            <CreateGroup/>
+            </PrivateRoute>
         ),
       },
+    
       {
         path: "my-groups",
+        loader : () => fetch('http://localhost:3000/create'),
         element: (
-          <PrivateRoute>
-            <MyGroups />
-          </PrivateRoute>
+        <PrivateRoute>
+ <MyGroups></MyGroups>
+         
+        </PrivateRoute>
+          
         ),
       },
-      {
+       {
         path: "update-group/:id",
         element: (
           <PrivateRoute>
@@ -61,6 +67,7 @@ const router = createBrowserRouter([
       },
       {
         path: "login",
+        
         element: <Login />,
       },
       {
@@ -71,8 +78,10 @@ const router = createBrowserRouter([
         path: "not-found",
         element: <NotFound />,
       },
+     
     ],
   },
+  
+  
 ]);
-
 export default router;

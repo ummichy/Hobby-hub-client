@@ -63,16 +63,16 @@ const CreateGroup = () => {
                         <label className="text-gray-700 font-medium">Hobby Category</label>
                         <select name="category" required className="mt-1 select select-bordered w-full focus:outline-none focus:ring-2 focus:ring-gray-500">
                             <option value="">Select Category</option>
-                            <option>Drawing & Painting</option>
+                            <option>Drawing</option>
                             <option>Music</option>
                             <option>Photography</option>
-                            <option>Video Gaming</option>
+                            <option>Gaming</option>
                             <option>Fishing</option>
                             <option>Running</option>
                             <option>Cooking</option>
                             <option>Reading</option>
                             <option>Writing</option>
-                            <option>Travel & Adventure</option>
+                            <option>Traveling</option>
                         </select>
                     </div>
 
