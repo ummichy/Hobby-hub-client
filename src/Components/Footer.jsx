@@ -14,11 +14,11 @@ import { FaHandHoldingHeart } from "react-icons/fa";
     </div>
     <div className="text-center lg:text-start">
        <p className="mt-2 text-sm text-gray-400">
-             Reliable network solutions at your fingertips.
+             Connecting hobby enthusiasts and communities locally.
            </p>
-           <p className="mt-1 text-sm text-gray-500">
-             © {new Date().getFullYear()} NetConnect. All rights reserved.
-           </p>
+             <p className="mt-1 text-sm text-gray-500">
+                © {new Date().getFullYear()} HobbyHub. All rights reserved.
+              </p>
     </div>
    
  

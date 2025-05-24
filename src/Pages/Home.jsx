@@ -3,6 +3,7 @@ import Slider from '../Components/Slider';
 import { useLoaderData } from 'react-router';
 import FeaturedGroups from '../Components/FeaturedGroups';
 import TopHobbiesStats from '../Components/TopHobbiesStats';
+import ValuesAndVision from '../Components/ValuesAndVision';
 
 const Home = () => {
     const create = useLoaderData();
@@ -12,6 +13,7 @@ const Home = () => {
             <Slider></Slider>
             <FeaturedGroups></FeaturedGroups>
             <TopHobbiesStats></TopHobbiesStats>
+            <ValuesAndVision></ValuesAndVision>
         </div>
     );
 };

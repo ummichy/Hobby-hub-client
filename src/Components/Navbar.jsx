@@ -31,7 +31,7 @@ const Navbar = () => {
         
           <div className="flex items-center gap-2">
             <h1 className="text-5xl"><FaHandHoldingHeart /></h1>
-            <h1 className="text-3xl font-bold"> HobbyHub</h1>
+            <h1 className="text-3xl font-bold text-gray-800"> HOBBY-HUB</h1>
           </div>
         
 
