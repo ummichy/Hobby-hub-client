@@ -1,12 +1,32 @@
-# React + Vite
+Project name -HOBBY-HUB
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live Site URL: 
 
-Currently, two official plugins are available:
+HobbyHub is a full-stack web application that allows users to create, browse, and join local hobby groups. It provides a user-friendly interface with secure authentication and engaging features for hobby enthusiasts.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Features
 
-## Expanding the ESLint configuration
+ User authentication with Firebase, including Google login support.
+Group creation with form validation and success/error messages using SweetAlert.
+Browse and join existing groups.
+Responsive dark and light mode toggle.
+Home page includes a Swiper slider and a dynamic featured group section.
+Protected routes for restricted pages based on login status.
+Tooltips for enhanced accessibility and usability.
+Typewriter effect for dynamic text on the homepage.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Tech Stack and Libraries
+
+React – Frontend library for building user interfaces.
+Vite – Fast development environment for React.
+Tailwind CSS– Utility-first CSS framework for styling.
+DaisyUI – Component library based on Tailwind CSS.
+React Router – For routing and navigation.
+Firebase Authentication – For secure login and user session management.
+Express.js – Backend framework for building APIs.
+MongoDB – NoSQL database for storing group data.
+React Icons – Icon library for modern user interfaces.
+SweetAlert2 – For success and error alert messages.
+Swiper – Slider/Carousel for the homepage.
+React Tooltip – For showing tooltips on hover.
+Typewriter Effect – For animated typing text on the homepage.
