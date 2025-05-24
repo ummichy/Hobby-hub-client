@@ -11,16 +11,29 @@ const FeaturedGroups = () => {
     }, []);
 
     return (
-        <div className="max-w-6xl mx-auto py-10 px-4">
-            <h2 className="text-3xl font-bold mb-6 text-center">Featured Hobby Groups</h2>
+        <div className="container mx-auto py-10 px-4 md:px-10">
+            <div className='px-2 lg:px-24'>
+                <h2 className="text-3xl font-bold mb-4 text-center">Discover Active Hobby Communities in Progress</h2>
+                <p className='text-center mb-8 px-4'>
+                    Join dynamic and thriving hobby groups that are currently underway, where passionate members connect, collaborate, and create together. These ongoing communities offer exciting events, interactive discussions, and meaningful experiences designed to keep enthusiasts engaged and inspired every day.
+                </p>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {groups.map(group => (
-                    <div key={group._id} className="p-6 shadow-lg rounded-xl border bg-white">
-                        <img src={group.image} alt={group.groupName} className="rounded-xl h-48 w-full object-cover mb-4" />
+                    <div
+                        key={group._id}
+                        className="p-6 shadow-lg rounded-xl bg-white transition duration-300 transform hover:scale-105 hover:shadow-xl"
+                    >
+                        <img
+                            src={group.image}
+                            alt={group.groupName}
+                            className="rounded-xl h-48 w-full object-cover mb-4"
+                        />
                         <h3 className="text-xl font-semibold">{group.groupName}</h3>
                         <p className="text-sm text-gray-500 mb-2">{group.hobbyCategory}</p>
                         <p className="text-sm">{group.description?.slice(0, 80)}...</p>
-                        <p className="text-sm mt-2 font-medium text-blue-600">Start Date: {group.startDate}</p>
+                        <p className="text-sm mt-2 font-medium text-cyan-800">Start Date: {group.startDate}</p>
                     </div>
                 ))}
             </div>
