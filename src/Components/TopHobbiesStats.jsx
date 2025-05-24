@@ -3,7 +3,7 @@ import { Users, HeartHandshake, Lightbulb, Globe } from "lucide-react";
 
 function TopHobbiesStats() {
   return (
-    <section className="mx-4 md:mx-10 lg:mx-24"> {/* increased md margin */}
+    <section className="mx-4 md:mx-10 lg:mx-24"> 
       <div className="container mx-auto px-4 sm:px-10 md:px-12 lg:px-20 py-20 md:py-24 bg-gradient-to-tr from-gray-100 to-gray-200 rounded-3xl shadow-lg md:my-24">
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 text-center md:px-8 lg:px-10 text-gray-800">
           Building Connections Through Shared Passions

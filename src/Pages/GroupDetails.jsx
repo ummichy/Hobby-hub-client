@@ -21,7 +21,7 @@ const GroupDetails = () => {
         confirmButtonText: 'OK',
       });
     } else {
-      // Handle the join group logic here
+     
       Swal.fire({
         icon: 'success',
         title: 'Joined Successfully!',

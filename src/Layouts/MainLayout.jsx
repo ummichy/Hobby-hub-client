@@ -48,13 +48,11 @@ const MainLayout = () => {
     }
   }, [location.pathname]);
 
-  // Hide Navbar and Footer on '/notfound' and on any unknown route (ErrorRoute)
+ 
   const hideLayoutPages = ['/notfound'];
 
-  // List of known base routes (adjust if adding more routes)
   const knownRoutes = ['/', '/all-groups', '/create-group', '/my-groups', '/group', '/update-group', '/login', '/register', '/notfound'];
 
-  // Hide layout if on /notfound OR if path does not start with any known route (means ErrorRoute page)
   const isLayoutHidden =
     hideLayoutPages.includes(location.pathname) ||
     !knownRoutes.some(route =>
