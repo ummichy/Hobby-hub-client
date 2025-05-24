@@ -5,7 +5,7 @@ import Swal from 'sweetalert2';
 const GroupDetails = () => {
   const group = useLoaderData();
 
-  // Date comparison
+ 
   const currentDate = new Date();
   const groupStartDate = new Date(group.startDate);
 

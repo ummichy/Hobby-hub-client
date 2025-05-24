@@ -9,6 +9,7 @@ import { toast } from 'react-toastify';
 const Provider = new GoogleAuthProvider();
 
 const Register = () => {
+  
   const { createUser, setUser, updateUser } = useContext(AuthContext);
   const [error, setError] = useState("");
   const [nameError, setNameError] = useState("");
@@ -24,6 +25,9 @@ const Register = () => {
   const handleRegister = (e) => {
     e.preventDefault();
     const form = e.target;
+    // const formData = new FormData(form);
+
+    // const{email ,password ,...userProfile} = Object.fromEntries(formData.entries());
     const name = form.name.value;
     const photo = form.photo.value;
     const email = form.email.value;
