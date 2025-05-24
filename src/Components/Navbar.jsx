@@ -47,6 +47,11 @@ const Navbar = () => {
              All Groups
 
             </NavLink>
+            <NavLink to="/notfound" className={({ isActive }) =>
+              isActive ? "text-blue-600 text-xl border-b-2 border-blue-600" : "text-xl"
+            }>
+              Explore
+            </NavLink>
 
             {user && (
               <>

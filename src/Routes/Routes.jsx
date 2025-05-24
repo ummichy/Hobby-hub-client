@@ -10,6 +10,8 @@ import Register from "../Pages/Register";
 import GroupDetails from "../Pages/GroupDetails";
 import UpdateGroup from "../Pages/UpdateGroup";
 import NotFound from "../Pages/NotFound";
+import ErrorRoute from "../Pages/ErrorRoute";
+
 
 const router = createBrowserRouter([
   
@@ -76,9 +78,13 @@ const router = createBrowserRouter([
         element: <Register />,
       },
       {
-        path: "not-found",
-        element: <NotFound />,
-      },
+    path: "*",
+    element:<ErrorRoute></ErrorRoute>,
+  },
+      {
+    path:"notfound",
+   element: <NotFound></NotFound> ,
+  },
      
     ],
   },

@@ -1,2 +1,18 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+/* index.css */
+
+/* Light mode (default) styles */
+body, html {
+  background-color: white;
+  color: #1a202c; /* Tailwind's gray-900 */
+  transition: background-color 0.5s, color 0.5s;
+}
+
+/* Dark mode styles */
+.dark-mode body, .dark-mode html {
+  background-color: #1a202c; /* Tailwind gray-900 */
+  color: #f7fafc; /* Tailwind white */
+}
+

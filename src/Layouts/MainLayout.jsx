@@ -7,11 +7,11 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const MainLayout = () => {
-  const [loading, setLoading] = useState(true); 
+  const [loading, setLoading] = useState(true);
   const location = useLocation();
   const prevPath = useRef(location.pathname);
 
-  const routesWithLoader = ['/', '/profile', '/dashboard', '/service', '/*', '/notfound'];
+  const routesWithLoader = ['/', '/error', '/notfound', '/register', '/login', '/update-group', '/my-groups', '/create-group', '/all-groups', '/group'];
 
   const shouldShowLoader = (pathname) => {
     return routesWithLoader.some(route =>
@@ -19,7 +19,6 @@ const MainLayout = () => {
     );
   };
 
-  
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
@@ -28,7 +27,6 @@ const MainLayout = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  
   useEffect(() => {
     const from = prevPath.current;
     const to = location.pathname;
@@ -50,18 +48,31 @@ const MainLayout = () => {
     }
   }, [location.pathname]);
 
+  // Hide Navbar and Footer on '/notfound' and on any unknown route (ErrorRoute)
+  const hideLayoutPages = ['/notfound'];
+
+  // List of known base routes (adjust if adding more routes)
+  const knownRoutes = ['/', '/all-groups', '/create-group', '/my-groups', '/group', '/update-group', '/login', '/register', '/notfound'];
+
+  // Hide layout if on /notfound OR if path does not start with any known route (means ErrorRoute page)
+  const isLayoutHidden =
+    hideLayoutPages.includes(location.pathname) ||
+    !knownRoutes.some(route =>
+      location.pathname === route || location.pathname.startsWith(route + '/')
+    );
+
   return (
     <>
       <ToastContainer position="top-right" autoClose={3000} />
       {loading ? (
         <Loader />
       ) : (
-        <div className='poppins flex flex-col min-h-screen'>
-          <Navbar />
+        <div className="poppins flex flex-col min-h-screen">
+          {!isLayoutHidden && <Navbar />}
           <div className="flex-1 bg-gray-100">
             <Outlet />
           </div>
-          <Footer />
+          {!isLayoutHidden && <Footer />}
         </div>
       )}
     </>

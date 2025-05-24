@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import Swal from 'sweetalert2';
 
 const MyGroups = () => {
+    useEffect(() => {
+        document.title = "My-groups";
+      }, []);
     const groups = useLoaderData();
 
 

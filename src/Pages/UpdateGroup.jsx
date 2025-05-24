@@ -1,9 +1,12 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { AuthContext } from '../Provider/AuthProvider';
 import { useLoaderData } from 'react-router';  
 import Swal from 'sweetalert2';
 
 const UpdateGroup = () => {
+  useEffect(() => {
+      document.title = "Update-groupData";
+    }, []);
   const { user } = useContext(AuthContext);
   const { _id,groupName,category,description,location,maxMembers, startDate,image,userEmail,userName
 } = useLoaderData();

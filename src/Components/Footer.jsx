@@ -10,7 +10,7 @@ import { FaHandHoldingHeart } from "react-icons/fa";
   <div className="mb-8 lg:mb-0">
     <div className="flex gap-2 items-center justify-center lg:justify-start">
  <h1 className="text-5xl"><FaHandHoldingHeart /></h1>
-                     <h1 className="text-3xl font-bold">HobbyHub</h1>
+                     <h1 className="text-3xl font-bold">HOBBY-HUB</h1>
     </div>
     <div className="text-center lg:text-start">
        <p className="mt-2 text-sm text-gray-400">
