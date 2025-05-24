@@ -17,11 +17,11 @@ const Slider = () => {
 
   return (
     <div className="container mx-auto px-4 pb-10 lg:pb-24">
-        <div className='px-8'>
-<h1 className="text-center text-3xl md:text-4xl font-bold mt-20 mb-4">
+        <div className='md:px-8 px-4 md:pb-6 md:pt-5'>
+<h1 className="text-center text-3xl md:text-4xl lg:text-5xl font-bold mt-20 mb-4">
        Find Your Tribe, Follow Your Passion
       </h1>
-      <p className='text-center mb-8'>HobbyHub connects you with local groups that match your interests — from painting to hiking and everything in between.</p>
+      <p className='text-center mb-8 text-xl text-gray-600'>HobbyHub connects you with local groups that match your interests — from painting to hiking and everything in between.</p>
         </div>
       
 

@@ -13,8 +13,8 @@ const FeaturedGroups = () => {
     return (
         <div className="container mx-auto py-10 px-4 md:px-10">
             <div className='px-2 lg:px-24'>
-                <h2 className="text-3xl font-bold mb-4 text-center">Discover Active Hobby Communities in Progress</h2>
-                <p className='text-center mb-8 px-4'>
+                <h2 className="text-4xl font-bold mb-4 text-center">Discover Active Hobby Communities in Progress</h2>
+                <p className='text-center mb-8 px-4 text-gray-600'>
                     Join dynamic and thriving hobby groups that are currently underway, where passionate members connect, collaborate, and create together. These ongoing communities offer exciting events, interactive discussions, and meaningful experiences designed to keep enthusiasts engaged and inspired every day.
                 </p>
             </div>
