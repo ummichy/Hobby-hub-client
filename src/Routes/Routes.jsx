@@ -11,6 +11,8 @@ import GroupDetails from "../Pages/GroupDetails";
 import UpdateGroup from "../Pages/UpdateGroup";
 import NotFound from "../Pages/NotFound";
 import ErrorRoute from "../Pages/ErrorRoute";
+import Terms from "../Pages/Terms";
+import Privacy from "../Pages/Privacy";
 
 
 const router = createBrowserRouter([
@@ -21,17 +23,17 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader : () => fetch('http://localhost:3000/create'),
+        loader : () => fetch('https://assignment-no-ten-server.vercel.app/create'),
         element: <Home />,
       },
       {
         path: "all-groups",
-          loader : () => fetch('http://localhost:3000/create'),
+          loader : () => fetch('https://assignment-no-ten-server.vercel.app/create'),
         element: <AllGroups />,
       },
        {
   path: "group/:id",
-  loader : ({ params }) => fetch(`http://localhost:3000/create/${params.id}`),
+  loader : ({ params }) => fetch(`https://assignment-no-ten-server.vercel.app/create/${params.id}`),
   element: (
     <PrivateRoute>
       <GroupDetails />
@@ -50,7 +52,7 @@ const router = createBrowserRouter([
     
       {
         path: "my-groups",
-        loader : () => fetch('http://localhost:3000/create'),
+        loader : () => fetch('https://assignment-no-ten-server.vercel.app/create'),
         element: (
         <PrivateRoute>
  <MyGroups></MyGroups>
@@ -66,7 +68,7 @@ const router = createBrowserRouter([
       <UpdateGroup />
     </PrivateRoute>
   ),
-  loader: ({ params }) => fetch(`http://localhost:3000/create/${params.id}`)
+  loader: ({ params }) => fetch(`https://assignment-no-ten-server.vercel.app/create/${params.id}`)
 },
       {
         path: "login",
@@ -85,6 +87,14 @@ const router = createBrowserRouter([
     path:"notfound",
    element: <NotFound></NotFound> ,
   },
+  {
+        path: "terms",
+        element: <Terms />,
+      },
+      {
+        path: "privacy",
+        element: <Privacy />,
+      },
      
     ],
   },

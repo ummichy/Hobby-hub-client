@@ -15,7 +15,7 @@ const CreateGroup = () => {
         const newData = Object.fromEntries(fromData.entries());
         console.log(newData);
 
-        fetch('http://localhost:3000/create', {
+        fetch('https://assignment-no-ten-server.vercel.app/create', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json',

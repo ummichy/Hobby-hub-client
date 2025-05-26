@@ -17,7 +17,7 @@ const UpdateGroup = () => {
     const formData = new FormData(form);
     const updatedGroup = Object.fromEntries(formData.entries());
 
-    fetch(`http://localhost:3000/create/${_id}`, {
+    fetch(`https://assignment-no-ten-server.vercel.app/create/${_id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
