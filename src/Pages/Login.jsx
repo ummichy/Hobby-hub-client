@@ -59,7 +59,7 @@ const Login = () => {
 
   return (
      
-    <div className="flex justify-center py-20 items-center ">
+    <div className="flex justify-center py-20 items-center px-2">
      
       <div className="card bg-base-100 w-full max-w-sm drop-shadow-lg py-5 px-4">
         <h2 className="font-semibold text-2xl text-center mb-4">Login your account</h2>
@@ -70,14 +70,8 @@ const Login = () => {
           <input name="password" type="password" className="input input-bordered" placeholder="Password" required />
           
           {error && <p className="text-red-500 text-xs">{error}</p>}
-          {/* <p className="text-right text-sm text-blue-500 hover:underline mt-1">
-  <Link
-    to="/forget-pass"
-    state={{ email: document.querySelector('input[name="email"]')?.value || '' }}
-  >
-    Forgot Password?
-  </Link>
-</p> */}
+          
+         
           <button type="submit" className="btn btn-neutral hover:bg-blue-700 transition-colors ">Login</button>
         </form>
         <button type="button" onClick={handleGoogleLogin} className="btn btn-outline hover:bg-gray-200 transition-colors ">

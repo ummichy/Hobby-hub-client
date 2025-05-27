@@ -10,7 +10,7 @@ const Privacy = () => {
   return (
     <>
     <Navbar></Navbar>
-    <div className="max-w-4xl mx-auto p-6 bg-white shadow-md my-20 rounded-lg">
+    <div className="max-w-4xl mx-auto p-6 bg-white shadow-md my-20 rounded-lg ">
       <h1 className="text-3xl font-bold mb-4">Privacy Policy</h1>
       <p className="mb-4">
         HobbyHub values user privacy and ensures the protection of personal information. This policy explains how data is handled:

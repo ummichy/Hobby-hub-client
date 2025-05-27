@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import Navbar from '../Components/Navbar';
+import Footer from '../Components/Footer';
 
 const Terms = () => {
   useEffect(() => {
@@ -6,6 +8,8 @@ const Terms = () => {
   }, []);
 
   return (
+    <>
+    <Navbar></Navbar>
     <div className="max-w-4xl mx-auto p-6 bg-white shadow-md my-20 rounded-lg">
       <h1 className="text-3xl font-bold mb-4">Terms & Conditions</h1>
       <p className="mb-4">
@@ -23,6 +27,8 @@ const Terms = () => {
         Last updated: {new Date().toLocaleDateString()}
       </p>
     </div>
+    <Footer></Footer>
+    </>
   );
 };
 
