@@ -1,6 +1,6 @@
 Project name -HOBBY-HUB
 
-Live Site URL: https://hobbieshub.netlify.app/
+Live Site URL: https://hobby-hub-10.netlify.app/
 
 HobbyHub is a full-stack web application that allows users to create, browse, and join local hobby groups. It provides a user-friendly interface with secure authentication and engaging features for hobby enthusiasts.
 

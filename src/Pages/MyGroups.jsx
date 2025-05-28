@@ -71,9 +71,9 @@ const MyGroups = () => {
     };
 
     return (
-        <div className="p-4 md:p-6 lg:p-10 max-w-7xl mx-auto">
-            <div className="overflow-x-auto rounded-lg shadow-md border border-gray-200">
-                <table className="min-w-full divide-y divide-gray-200">
+        <div className=" md:p-6 lg:p-10 container mx-auto">
+            <div className=" rounded-lg shadow-md border border-gray-200">
+                <table className="min-w-full divide-y divide-gray-200 ">
    <thead className="bg-gradient-to-r from-blue-100 to-blue-200">
        <tr>
            <th className="px-4 py-3 text-left text-sm md:text-base font-semibold text-gray-700">
